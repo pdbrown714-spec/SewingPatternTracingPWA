@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TracePattern - FreeSewin Pattern Viewer</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TracePattern">
+</head>
+<body>
+    <div id="app">
+        <!-- Upload Section -->
+        <div id="upload-section" class="section active">
+            <div class="upload-container">
+                <h1>TracePattern</h1>
+                <p>Upload your FreeSewin.org pattern (PDF or SVG)</p>
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <p>Drop pattern file here or click to select</p>
+                        <small>Supports PDF and SVG files</small>
+                    </div>
+                    <input type="file" id="file-input" accept=".pdf,.svg" hidden>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calibration Section -->
+        <div id="calibration-section" class="section">
+            <div class="calibration-container">
+                <h2>Scale Calibration</h2>
+                <p>Measure the reference square below with a ruler and enter the actual size:</p>
+
+                <div id="reference-square-container">
+                    <div id="reference-square"></div>
+                    <p>Reference Square</p>
+                </div>
+
+                <div class="calibration-input">
+                    <label for="measured-size">This square measures:</label>
+                    <input type="number" id="measured-size" step="0.1" placeholder="1.0"> inches
+                    <button id="preview-btn">👁️ Preview</button>
+                    <button id="calibrate-btn">Calibrate</button>
+                    <button id="lock-scale-btn" class="lock-btn" disabled>🔓 Unlocked</button>
+                </div>
+
+                <div class="calibration-info">
+                    <p>Scale Factor: <span id="scale-factor">1.0</span></p>
+                    <p>Sections: <span id="section-count">Calculating...</span></p>
+                    <p class="lock-status">Scale settings are <span id="lock-status-text">unlocked</span></p>
+                </div>
+
+                <div id="preview-container" class="preview-container" style="display: none;">
+                    <h3>Section Preview</h3>
+                    <p>This shows how your pattern will be divided into sections:</p>
+                    <canvas id="preview-canvas" width="400" height="300"></canvas>
+                    <div class="preview-info">
+                        <p>Grid: <span id="preview-grid">-</span></p>
+                        <p>Margin: <span id="preview-margin">30px</span></p>
+                    </div>
+                </div>
+
+                <button id="start-viewing-btn" disabled>Start Viewing Pattern</button>
+            </div>
+        </div>
+
+        <!-- Pattern Viewer Section -->
+        <div id="viewer-section" class="section">
+            <div class="viewer-header">
+                <button id="back-to-calibration">⚙️</button>
+
+                <div class="navigation-controls">
+                    <button id="nav-left" class="nav-btn" disabled>←</button>
+                    <button id="nav-up" class="nav-btn" disabled>↑</button>
+                    <button id="nav-down" class="nav-btn" disabled>↓</button>
+                    <button id="nav-right" class="nav-btn" disabled>→</button>
+                </div>
+
+                <div class="section-info">
+                    <span id="current-section">1</span> of <span id="total-sections">1</span>
+                </div>
+
+                <div class="marker-tools">
+                    <button id="marker-toggle">📍 Marker Mode</button>
+                    <button id="clear-markers">🗑️</button>
+                    <label for="margin-slider">Margin:</label>
+                    <input type="range" id="margin-slider" min="10" max="50" value="30">
+                    <button id="viewer-lock-btn" class="lock-btn">🔓</button>
+                </div>
+
+                <button id="grid-view-btn">⊞</button>
+            </div>
+
+            <div class="viewer-container">
+                <div id="pattern-display">
+                    <canvas id="pattern-canvas"></canvas>
+                    <div id="alignment-markers"></div>
+                </div>
+            </div>
+
+            <div class="viewer-footer">
+                <div class="scale-info">
+                    Scale: <span id="current-scale">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Overview Section -->
+        <div id="grid-section" class="section">
+            <div class="grid-header">
+                <button id="back-to-viewer">← Back to Pattern</button>
+                <h3>Pattern Overview</h3>
+            </div>
+            <div id="grid-container"></div>
+        </div>
+    </div>
+
+    <script src="libs/pdf.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
